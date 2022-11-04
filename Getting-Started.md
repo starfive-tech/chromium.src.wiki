@@ -76,3 +76,26 @@ We need to rebuild the llvm/clang toolchain with RISC-V enabled as one of the ta
 $ cd ~/chromium/src/build/tools/clang/script
 $ ./build.py --without-android --without-fuchsia
 ```
+
+## Setting up the build
+
+Chromium uses [Ninja](https://ninja-build.org/) as its main build tool along with a tool called [GN](https://gn.googlesource.com/gn/+/main/docs/quick_start.md) to generate .ninja files. You can create any number of build directories with different configurations. To create a build directory, run:
+
+```
+$ cd ~/chromium/src
+$ gn gen out/Default --args='target_cpu="riscv64" target_os="linux" is_debug=false is_component_ffmpeg=true symbol_level=1 blink_symbol_level=0 use_gnome_keyring=false is_clang=true use_lld=false use_gold=false enable_nacl=false is_component_build=true v8_use_external_startup_data=false v8_target_cpu="riscv64"'
+```
+
+## Build Chromium
+
+Build Chromium (the “chrome” target) with Ninja using the command:
+```
+$ autoninja -C out/Default chrome
+```
+(`autoninja` is a wrapper that automatically provides optimal values for the arguments passed to ninja.)
+
+## Run Chromium
+Once it is built, you can transfer the out/Default directory into StarFive VisionFive board and run the browser on target:
+```
+$ out/Default/chrome
+```
