@@ -68,3 +68,11 @@ Update the sysroot file and folder permission settings:
 $ sudo chown --from=root <user> * -R
 ```
 NOTE: `<user>` should be replaced with your own user account on the build machine OS.
+
+## Build llvm / clang toolchain for RISC-V
+
+We need to rebuild the llvm/clang toolchain with RISC-V enabled as one of the target:
+```
+$ cd ~/chromium/src/build/tools/clang/script
+$ ./build.py --without-android --without-fuchsia
+```
