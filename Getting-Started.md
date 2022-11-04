@@ -2,7 +2,7 @@
 
 ## System requirements
 
-* A 64-bit Intel machine with at least 8GB of RAM. More than 16GB is highly recommended.
+* A 64-bit build machine with at least 8GB of RAM. More than 16GB is highly recommended.
 * At least 100GB of free disk space.
 * You must have Git and Python v3.6+ installed already (and python3 must point to a Python v3.6+ binary).
 
@@ -39,6 +39,13 @@ Run `gclient sync` to sync the source code into the directory:
 ```
 $ gclient sync
 ```
+## Install additional build dependencies
+
+Once you have checked out the code, and assuming you're using Ubuntu, run:
+```
+$ ./src/build/install-build-deps.sh
+```
+You may need to adjust the build dependencies for other distros. Refer to [Chromium guide](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/linux/build_instructions.md#notes) for other distros.
 
 ## RISC-V Debian Sysroot
 
@@ -55,3 +62,9 @@ Extract the sysroot tarball into //build/linux/debian_sid_riscv64-sysroot:
 ```
 $ tar -xvzf debian_starfive_chroot.tar.gz --strip-components=1
 ```
+
+Update the sysroot file and folder permission settings:
+```
+$ sudo chown --from=root <user> * -R
+```
+NOTE: `<user>` should be replaced with your own user account on the build machine OS.
