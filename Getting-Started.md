@@ -83,7 +83,7 @@ Chromium uses [Ninja](https://ninja-build.org/) as its main build tool along wit
 
 ```
 $ cd ~/chromium/src
-$ gn gen out/Default --args='target_cpu="riscv64" target_os="linux" is_debug=false is_component_ffmpeg=true symbol_level=1 blink_symbol_level=0 use_gnome_keyring=false is_clang=true use_lld=false use_gold=false enable_nacl=false is_component_build=true v8_use_external_startup_data=false v8_target_cpu="riscv64"'
+$ gn gen out/Default --args='target_cpu="riscv64" target_os="linux" is_debug=false is_component_ffmpeg=true symbol_level=1 blink_symbol_level=0 use_gnome_keyring=false is_clang=true use_lld=false use_gold=false enable_nacl=false is_component_build=true enable_swiftshader=true v8_use_external_startup_data=false v8_target_cpu="riscv64"'
 ```
 
 ## Build Chromium
