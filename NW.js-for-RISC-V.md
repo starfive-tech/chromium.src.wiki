@@ -32,7 +32,7 @@ $ mkdir ~/nwjs && cd ~/nwjs
 
 Download the `gclient` configuration file:
 ```
-$ wget https://raw.githubusercontent.com/starfive-tech/nwjs.config/master/gclient_nw65 -O .gclient
+$ wget https://raw.githubusercontent.com/rebeccasf/nwjs.config/master/gclient_nw65 -O .gclient
 ```
 
 Run `gclient sync` to sync the source code into the directory:
