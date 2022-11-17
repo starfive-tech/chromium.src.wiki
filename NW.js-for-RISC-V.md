@@ -76,7 +76,7 @@ NW.js uses [Ninja](https://ninja-build.org/) as its main build tool along with a
 
 ```
 $ cd ~/nwjs/src
-$ gn gen out/nw --args='target_cpu="riscv64" target_os="linux" is_debug=false is_component_ffmpeg=true symbol_level=1 blink_symbol_level=0 use_gnome_keyring=false is_clang=true use_lld=false use_gold=false enable_nacl=false is_component_build=true enable_swiftshader=true v8_use_external_startup_data=false v8_target_cpu="riscv64"'
+$ gn gen out/nw --args='target_cpu="riscv64" target_os="linux" is_debug=false is_component_ffmpeg=true symbol_level=1 blink_symbol_level=0 use_gnome_keyring=false is_clang=true use_lld=false use_gold=false'
 ```
 
 ## Build llvm / clang toolchain for RISC-V
