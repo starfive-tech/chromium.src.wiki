@@ -33,7 +33,7 @@ $ mkdir ~/nwjs && cd ~/nwjs
 
 Download the `gclient` configuration file:
 ```
-$ wget https://raw.githubusercontent.com/rebeccasf/nwjs.config/master/gclient -O .gclient
+$ wget https://raw.githubusercontent.com/rebeccasf/nwjs.config/master/gclient_nw65 -O .gclient
 ```
 
 Run `gclient sync` to sync the source code into the directory:
@@ -70,14 +70,6 @@ $ sudo chown --from=root <user> * -R
 ```
 NOTE: `<user>` should be replaced with your own user account on the build machine OS.
 
-## Build llvm / clang toolchain for RISC-V
-
-We need to rebuild the llvm/clang toolchain with RISC-V enabled as one of the target:
-```
-$ cd ~/nwjs/src/build/tools/clang/script
-$ ./build.py --without-android --without-fuchsia
-```
-
 ## Setting up the build
 
 NW.js uses [Ninja](https://ninja-build.org/) as its main build tool along with a tool called [GN](https://gn.googlesource.com/gn/+/main/docs/quick_start.md) to generate .ninja files. You can create any number of build directories with different configurations. To create a build directory, run:
@@ -87,11 +79,37 @@ $ cd ~/nwjs/src
 $ gn gen out/nw --args='target_cpu="riscv64" target_os="linux" is_debug=false is_component_ffmpeg=true symbol_level=1 blink_symbol_level=0 use_gnome_keyring=false is_clang=true use_lld=false use_gold=false enable_nacl=false is_component_build=true enable_swiftshader=true v8_use_external_startup_data=false v8_target_cpu="riscv64"'
 ```
 
+## Build llvm / clang toolchain for RISC-V
+
+We need to rebuild the llvm/clang toolchain with RISC-V enabled as one of the target:
+```
+$ cd ~/nwjs/src/build/tools/clang/script
+$ ./build.py --without-android --without-fuchsia
+```
+
 ## Build NW.js
 
 Build NW.js (the “nw” target) with Ninja using the command:
 ```
 $ ninja -C out/nw nwjs
+```
+
+## Build Node
+Setup the environment before compile `libnode`:
+```
+$ GYP_CHROMIUM_NO_ACTION=0 ./build/gyp_chromium -I third_party/node-nw/common.gypi -D building_nw=1 -D clang=1 third_party/node-nw/node.gyp -D target_arch=riscv64 -D nwjs_sdk=1 -D disable_nacl=0 -D buildtype=Official
+```
+Note: The command above will generate a directory named `Release` and `Debug` within `out` directory.
+
+Run the command below to build `libnode`:
+```
+$ ninja -C out/Release node
+```
+Note: This will build node in Release mode. You can invoke `ninja -C out/Debug node` to build node in Debug mode.
+
+Copy the compiled `libnode.so` into `out/nw/lib`:
+```
+$ ninja -C out/nw copy_node
 ```
 
 ## Run NW.js
