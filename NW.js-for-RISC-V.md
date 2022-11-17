@@ -2,6 +2,7 @@
 
 ## System requirements
 
+* Preferred Linux build machine with Ubuntu v20.04 installed.
 * A 64-bit build machine with at least 8GB of RAM. More than 16GB is highly recommended.
 * At least 100GB of free disk space.
 * You must have Git and Python v3.6+ installed already (and python3 must point to a Python v3.6+ binary).
@@ -32,12 +33,12 @@ $ mkdir ~/nwjs && cd ~/nwjs
 
 Download the `gclient` configuration file:
 ```
-$ wget https://raw.githubusercontent.com/rebeccasf/nwjs.config/master/gclient_nw65 -O .gclient
+$ wget https://raw.githubusercontent.com/rebeccasf/nwjs.config/master/gclient -O .gclient
 ```
 
 Run `gclient sync` to sync the source code into the directory:
 ```
-$ gclient sync
+$ gclient sync --with_branch_heads -D
 ```
 ## Install additional build dependencies
 
